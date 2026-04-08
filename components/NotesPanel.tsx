@@ -121,7 +121,7 @@ export function NotesPanel() {
                     </svg>
                   </div>
                   <p className="text-xs text-ink-faint">No notes for this day</p>
-                  <p className="text-[10px] text-ink-faint/60 mt-0.5">Click "Add Note" to start</p>
+                  <p className="text-[10px] text-ink-faint/60 mt-0.5">Click &quot;Add Note&quot; to start</p>
                 </motion.div>
               )}
               {dateNotes.map((note, i) => (
