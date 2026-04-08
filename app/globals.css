@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ===== Tailwind v4 Theme Configuration ===== */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  --color-surface-0: hsl(var(--surface-0));
+  --color-surface-1: hsl(var(--surface-1));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-paper: hsl(var(--paper));
+  --color-paper-edge: hsl(var(--paper-edge));
+  --color-accent: hsl(var(--accent));
+  --color-accent-muted: hsl(var(--accent-muted));
+  --color-ink: hsl(var(--ink));
+  --color-ink-muted: hsl(var(--ink-muted));
+  --color-ink-faint: hsl(var(--ink-faint));
+
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-glass: 0 4px 24px -1px rgb(0 0 0 / 0.08), 0 2px 8px -1px rgb(0 0 0 / 0.04);
+  --shadow-glass-lg: 0 8px 40px -4px rgb(0 0 0 / 0.12), 0 4px 16px -2px rgb(0 0 0 / 0.06);
+  --shadow-calendar: 0 20px 60px -8px rgb(0 0 0 / 0.30), 0 8px 24px -4px rgb(0 0 0 / 0.18), 0 2px 8px rgb(0 0 0 / 0.10);
+  --shadow-glow-accent: 0 0 20px hsl(var(--accent) / 0.35);
+  --shadow-glow-sm: 0 0 10px hsl(var(--accent) / 0.2);
+
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== Dark Mode Variant ===== */
+@variant dark (&:where(.dark, .dark *));
+
+/* ===== CSS Custom Properties ===== */
+:root {
+  /* Light mode — warm paper tones */
+  --surface-0: 0 0% 100%;
+  --surface-1: 34 25% 92%;       /* warm linen background */
+  --surface-2: 34 18% 85%;
+  --paper:      38 35% 97%;      /* cream paper */
+  --paper-edge: 34 20% 88%;      /* paper edge / rule lines */
+  --accent: 16 85% 50%;          /* warm terracotta / burnt orange */
+  --accent-muted: 16 60% 60%;
+  --ink: 25 30% 12%;             /* warm near-black */
+  --ink-muted: 25 15% 38%;
+  --ink-faint: 25 12% 60%;
+
+  --glass-bg: rgba(255, 252, 245, 0.82);
+  --glass-border: rgba(180, 150, 120, 0.18);
+  --glass-bg-hover: rgba(255, 252, 245, 0.95);
+
+  --range-fill: rgba(200, 90, 40, 0.09);
+  --range-fill-hover: rgba(200, 90, 40, 0.14);
+  --today-ring: rgba(200, 90, 40, 0.55);
+
+  --scrollbar-thumb: rgba(100, 70, 40, 0.15);
+
+  /* Binding holes: warm metal */
+  --binding-hole: rgba(100, 80, 60, 0.22);
+
+  /* Rule-line color for calendar rows */
+  --rule-line: rgba(120, 90, 60, 0.08);
+}
+
+.dark {
+  --surface-0: 224 71% 4%;
+  --surface-1: 222 47% 8%;
+  --surface-2: 217 33% 14%;
+  --paper:      222 35% 10%;
+  --paper-edge: 220 25% 16%;
+  --accent: 16 80% 58%;
+  --accent-muted: 16 55% 42%;
+  --ink: 34 30% 92%;
+  --ink-muted: 34 15% 65%;
+  --ink-faint: 34 12% 40%;
+
+  --glass-bg: rgba(17, 20, 30, 0.82);
+  --glass-border: rgba(255, 200, 150, 0.07);
+  --glass-bg-hover: rgba(17, 20, 30, 0.95);
+
+  --range-fill: rgba(220, 110, 60, 0.12);
+  --range-fill-hover: rgba(220, 110, 60, 0.18);
+  --today-ring: rgba(220, 110, 60, 0.60);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+
+  --binding-hole: rgba(255, 200, 150, 0.12);
+  --rule-line: rgba(255, 200, 150, 0.04);
+}
+
+/* ===== Base Styles ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: hsl(var(--surface-1));
+  color: hsl(var(--ink));
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Scrollbar — webkit (Chrome, Safari, Edge) + Firefox ===== */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 99px;
+}
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* ===== Glassmorphism ===== */
+.glass {
+  /* Solid fallback for browsers/devices where backdrop-filter unsupported */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+}
+
+.glass-hover:hover {
+  background: var(--glass-bg-hover);
+}
+
+/* ===== Calendar Range Styles ===== */
+.range-start,
+.range-end {
+  position: relative;
+  z-index: 2;
+}
+
+.range-middle {
+  background: var(--range-fill);
+  border-radius: 0;
+}
+
+.range-middle:hover {
+  background: var(--range-fill-hover);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: hsl(var(--accent) / 0.2);
+}
+
+/* ===== Focus Visible ===== */
+:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ===== Utility ===== */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ===== Inline utility classes for CSS vars ===== */
+.text-ink { color: hsl(var(--ink)); }
+.text-ink-muted { color: hsl(var(--ink-muted)); }
+.text-ink-faint { color: hsl(var(--ink-faint)); }
+.bg-surface-0 { background-color: hsl(var(--surface-0)); }
+.bg-surface-1 { background-color: hsl(var(--surface-1)); }
+.bg-surface-2 { background-color: hsl(var(--surface-2)); }
+.bg-paper { background-color: hsl(var(--paper)); }
+.border-glass { border-color: var(--glass-border); }
+
+/* ===== Glow shadows ===== */
+.shadow-glass { box-shadow: 0 4px 24px -1px rgb(0 0 0 / 0.08), 0 2px 8px -1px rgb(0 0 0 / 0.04); }
+.shadow-glass-lg { box-shadow: 0 8px 40px -4px rgb(0 0 0 / 0.12), 0 4px 16px -2px rgb(0 0 0 / 0.06); }
+.shadow-calendar {
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.08),
+    0 6px 16px rgba(0,0,0,0.14),
+    0 24px 60px -8px rgba(0,0,0,0.30),
+    0 4px 4px rgba(0,0,0,0.06) inset;
+}
+.shadow-glow-accent { box-shadow: 0 0 20px hsl(var(--accent) / 0.35); }
+.shadow-glow-sm { box-shadow: 0 0 10px hsl(var(--accent) / 0.2); }
+
+/* ===== Accent color helpers ===== */
+.text-accent { color: hsl(var(--accent)); }
+.bg-accent { background-color: hsl(var(--accent)); }
+.border-accent { border-color: hsl(var(--accent)); }
+.ring-accent { --tw-ring-color: hsl(var(--accent)); }
+
+/* ===== Wall calendar helpers ===== */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+/* Paper texture subtle noise layer */
+.paper-texture {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.027'/%3E%3C/svg%3E");
+}
+
+/* Binding tape at top */
+.binding-tape {
+  background: linear-gradient(180deg, hsl(var(--surface-2)) 0%, hsl(var(--paper-edge)) 100%);
+}
+
+/* Calendar row rule lines */
+.calendar-row-rule {
+  border-bottom: 1px solid var(--rule-line);
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  body { background: white !important; color: black !important; }
+  .shadow-calendar { box-shadow: none !important; }
+  .fixed, [aria-hidden="true"] { display: none !important; }
+  main { padding: 0 !important; }
+}
